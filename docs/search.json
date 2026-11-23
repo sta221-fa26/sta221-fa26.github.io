@@ -7941,9 +7941,97 @@
   {
     "objectID": "hw/hw-06.html",
     "href": "hw/hw-06.html",
-    "title": "HW 06",
+    "title": "HW 06: Logistic regression",
     "section": "",
-    "text": "To be posted.",
+    "text": "ImportantDue date\n\n\n\nThis assignment is due on Thursday, December 3 at 11:59pm. To be considered on time, the following must be done by the due date:\n\nFinal .qmd and .pdf files pushed to your GitHub repo\nFinal .pdf file submitted on Gradescope",
+    "crumbs": [
+      "Homework",
+      "HW 06"
+    ]
+  },
+  {
+    "objectID": "hw/hw-06.html#exercise-1",
+    "href": "hw/hw-06.html#exercise-1",
+    "title": "HW 06: Logistic regression",
+    "section": "Exercise 1",
+    "text": "Exercise 1\n\nShow that the log-likelihood for the logistic regression model can be written as\n\\[\\log L (\\boldsymbol{\\beta}|\\mathbf{X}, \\mathbf{y}) = \\sum_{i=1}^n \\mathbf{y}_i \\mathbf{x}_i^\\mathsf{T} \\boldsymbol\\beta - \\sum_{i=1}^n \\log(1+ \\exp\\{\\mathbf{x}_i^\\mathsf{T} \\boldsymbol{\\beta}\\})\\]\nProvide a brief explanation for each step of your derivation.",
+    "crumbs": [
+      "Homework",
+      "HW 06"
+    ]
+  },
+  {
+    "objectID": "hw/hw-06.html#exercise-2",
+    "href": "hw/hw-06.html#exercise-2",
+    "title": "HW 06: Logistic regression",
+    "section": "Exercise 2",
+    "text": "Exercise 2\nConsider \\(\\log L\\) the log-likelihood for logistic regression.\n\nShow that \\(\\frac{\\partial}{\\partial \\boldsymbol{\\beta}} \\log L\\) can be written in the following way:\n\\[\n\\mathbf{X}^\\mathsf{T}\\mathbf{y} - \\mathbf{X}^\\mathsf{T}\\boldsymbol{\\pi}\n\\]\nwhere \\(\\boldsymbol{\\pi} = [\\pi_1, \\ldots, \\pi_n]^\\mathsf{T}\\).\n\n\n\n\n\n\n\nTip\n\n\n\nNote: You can start with the derivative of the log-likelihood function in the notes and show / explain why the above representation makes sense.\n\n\n\nShow that the Hessian for the log-likelihood of logistic regression, \\(\\frac{\\partial^2}{\\partial \\boldsymbol{\\beta}\\partial\\boldsymbol{\\beta}^\\mathsf{T}}\\log L\\) , can be written as\n\n\\[\n-\\mathbf{X}^\\mathsf{T}\\mathbf{V}\\mathbf{X}\n\\]where \\(\\mathbf{V}\\) is a diagonal matrix, such that \\(V_{ii} = \\pi_i(1 - \\pi_i)\\), the estimated variance for the \\(i^{th}\\) observation.\n\n\n\n\n\n\nTip\n\n\n\nRecall the Hessian matrix is the square matrix of second partial derivatives.\n\n\n\nThe Hessian in part (b) describes the curvature of the log-likelihood function (i.e., larger magnitude of the Hessian corresponds to a steeper peak). Describe how the curvature of log-likelihood is related to \\(Var(\\hat{\\boldsymbol{\\beta}})\\), the variance of the estimated coefficients.",
+    "crumbs": [
+      "Homework",
+      "HW 06"
+    ]
+  },
+  {
+    "objectID": "hw/hw-06.html#exercise-3",
+    "href": "hw/hw-06.html#exercise-3",
+    "title": "HW 06: Logistic regression",
+    "section": "Exercise 3",
+    "text": "Exercise 3\nAdapted from an exercise in Agresti (2013).\nBerry (2001) examined the effect of a player’s draft position among the pool of potential players in a given year to the probability on eventually being named an all star.\nLet \\(d\\) be the draft position \\((d = 1, 2, 3, \\ldots)\\) and \\(\\pi\\) be the probability of eventually being named an all star. The researcher modeled the relationship between \\(d\\) and \\(\\pi\\) using the following model:\n\\[\n\\log\\Big(\\frac{\\pi_i}{1-\\pi_i}\\Big) = \\beta_0 + \\beta_1 \\log d_i\n\\]\n\nUsing this model, show that the odds of being named an all star are \\(e^{\\beta_0}d^{\\beta_1}\\) . Then, show how to calculate \\(\\pi_i\\) based on this model.\nShow that the odds of being named an all star for a first draft pick are \\(e^{\\beta_0}\\).\nIn the study, Berry reported that for professional basketball \\(\\hat{\\beta}_0 = 2.3\\) and \\(\\hat{\\beta}_1 = -1.1\\), and for professional baseball \\(\\hat{\\beta}_0 = 0.7\\) and \\(\\hat{\\beta}_1 = -0.6\\) . Explain why this suggests that (1) being a first draft pick is more crucial for being an all star in basketball than in baseball and (2) players picked in high draft positions are relatively less likely to be all stars.",
+    "crumbs": [
+      "Homework",
+      "HW 06"
+    ]
+  },
+  {
+    "objectID": "hw/hw-06.html#data-understanding-pro-environmental-behavior",
+    "href": "hw/hw-06.html#data-understanding-pro-environmental-behavior",
+    "title": "HW 06: Logistic regression",
+    "section": "Data: Understanding pro-environmental behavior",
+    "text": "Data: Understanding pro-environmental behavior\nIbanez and Roussel (2022) conducted an experiment to understand the impact of watching a nature documentary on pro-environmental behavior. The researchers randomly assigned the 113 participants to watch a video about architecture in NYC (control) or a video about Yellowstone National Park (treatment). As part of the experiment, participants played a game in which they had an opportunity to donate to an environmental organization.\nThe data set is available in nature-experiment.csv in the data folder. We will use the following variables:\n\ndonation_binary:\n\n1 - participant donated to environmental organization\n0 - participant did not donate\n\nage: Age in years\ngender: Participant’s reported gender\n\n1 - male\n0 - non-male\n\ntreatment:\n\n“URBAN (T1)” - the control group\n“NATURE (T2)” - the treatment group\n\nnep_high:\n\n1 - score of 4 or higher on the New Ecological Paradigm (NEP)\n0 - score less than 4\n\n\n\n\n\n\n\n\nTip\n\n\n\nSee the Introduction and Methods sections of Ibanez and Roussel (2022) for more detail about the variables.\nClick here to access the paper online.",
+    "crumbs": [
+      "Homework",
+      "HW 06"
+    ]
+  },
+  {
+    "objectID": "hw/hw-06.html#exercise-4",
+    "href": "hw/hw-06.html#exercise-4",
+    "title": "HW 06: Logistic regression",
+    "section": "Exercise 4",
+    "text": "Exercise 4\n\nVisualize the relationship between donating and treatment. Use the visualization to describe the relationship between the two variables.\nVisualize the relationship between donating and age. Use the visualization to describe the relationship between the two variables.\nWe would like to use the mean-centered value of age in the model. Create a new variable age_cent that contains the mean-centered ages.",
+    "crumbs": [
+      "Homework",
+      "HW 06"
+    ]
+  },
+  {
+    "objectID": "hw/hw-06.html#exercise-5",
+    "href": "hw/hw-06.html#exercise-5",
+    "title": "HW 06: Logistic regression",
+    "section": "Exercise 5",
+    "text": "Exercise 5\n\nFit a logistic regression model using age_cent, gender, treatment, and nep_high to predict the odds of donating. Neatly display the model using 3 decimal places.\nThe researchers are most interested in the effect of watching the nature documentary. Describe the effect of treatment in terms of the odds of donating.\nWhat group of participants is described by the intercept? What is the predicted probability a randomly selected individual in this group donates?",
+    "crumbs": [
+      "Homework",
+      "HW 06"
+    ]
+  },
+  {
+    "objectID": "hw/hw-06.html#exercise-6",
+    "href": "hw/hw-06.html#exercise-6",
+    "title": "HW 06: Logistic regression",
+    "section": "Exercise 6",
+    "text": "Exercise 6\nThe authors include an interaction effect between nep_high and treatment in one of their models.\n\nExplain what an interaction between nep_high and treatment means in the context of the data.\nCreate a visualization to explore the potential interaction between these two variables. Based on the visualization, does there appear to be an interaction effect? Briefly explain.",
+    "crumbs": [
+      "Homework",
+      "HW 06"
+    ]
+  },
+  {
+    "objectID": "hw/hw-06.html#exercise-7",
+    "href": "hw/hw-06.html#exercise-7",
+    "title": "HW 06: Logistic regression",
+    "section": "Exercise 7",
+    "text": "Exercise 7\nConduct a drop-in-deviance test to determine if the interaction between nep_high and treatment would be useful to add to the model fit in Exercise 5. Include the hypotheses in mathematical notation, the output from the test, and the conclusion in the context of the data.",
     "crumbs": [
       "Homework",
       "HW 06"
