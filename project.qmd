@@ -369,21 +369,17 @@ Go to the Canvas announcement to see which teams' projects your team is reviewin
 
 - You'll answer the following questions on the peer review form for each team you're reviewing:
 
-  - Describe the goal of the project.
+  - Describe the project’s research question(s) and goal(s) in your own words.
 
   - Describe the data set used in the project. What are the observations in the data? What is the source of the data? How were the data originally collected?
 
-  - Consider the exploratory data analysis (EDA). Describe one aspect of the EDA that is effective in helping you understand the data. Provide constructive feedback on how the team might improve the EDA.
+  - Describe one aspect of the EDA that is effective in helping you understand the data. Provide constructive feedback on how the team might improve or add depth to the EDA to address the research question(s).
 
-  - Describe the statistical methods, analysis approach, and discussion of model assumptions, diagnostics, and model fit.
+  - Provide constructive feedback on how the team might improve or add depth to their regression analysis (e.g., modeling choice, diagnostics, model fit, etc.)
 
-  - Provide constructive feedback on how the team might improve their analysis. Make sure your feedback includes at least one comment on the statistical modeling aspect of the project, but also feel free to comment on aspects beyond the modeling.
+  - Consider the interpretations and initial conclusions. What is most effective in the presentation of the results? What additional detail(s) can the team provide to make the results and conclusions easier for the reader to understand?
 
-  - Provide constructive feedback on the interpretations and initial conclusion. What is most effective in the presentation of the results? What additional detail can the team provide to make the results and conclusions easier for the reader to understand?
-
-  - What aspect of this project are you most interested in and think would be interesting to highlight in the written report?
-
-  - (Optional) Any further comments or feedback?
+  - What aspect of this project are you most interested in and think would be valuable to highlight in the written report?
 
 ### Grading
 

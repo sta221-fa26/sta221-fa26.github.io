@@ -6,7 +6,7 @@
   </url>
   <url>
     <loc>https://sta221-fa26.github.io/project.html</loc>
-    <lastmod>2026-11-15T02:15:38.730Z</lastmod>
+    <lastmod>2026-11-30T16:25:02.822Z</lastmod>
   </url>
   <url>
     <loc>https://sta221-fa26.github.io/project-tips.html</loc>
@@ -42,11 +42,11 @@
   </url>
   <url>
     <loc>https://sta221-fa26.github.io/slides/23-logistic-selection-inference.html</loc>
-    <lastmod>2026-11-19T18:24:21.583Z</lastmod>
+    <lastmod>2026-11-30T16:23:57.526Z</lastmod>
   </url>
   <url>
     <loc>https://sta221-fa26.github.io/slides/23-logistic-selection-inference-notes.html</loc>
-    <lastmod>2026-11-19T18:24:21.583Z</lastmod>
+    <lastmod>2026-11-30T16:23:57.526Z</lastmod>
   </url>
   <url>
     <loc>https://sta221-fa26.github.io/slides/06-predictor-types.html</loc>
@@ -57,56 +57,60 @@
     <lastmod>2026-09-09T18:19:56.661Z</lastmod>
   </url>
   <url>
-    <loc>https://sta221-fa26.github.io/slides/07-mlr-interactions.html</loc>
-    <lastmod>2026-09-15T17:11:18.247Z</lastmod>
+    <loc>https://sta221-fa26.github.io/slides/17-variable-transformations-contd.html</loc>
+    <lastmod>2026-10-27T15:24:06.458Z</lastmod>
   </url>
   <url>
-    <loc>https://sta221-fa26.github.io/slides/07-mlr-interactions-notes.html</loc>
-    <lastmod>2026-09-15T17:11:18.247Z</lastmod>
+    <loc>https://sta221-fa26.github.io/slides/17-variable-transformations-notes.html</loc>
+    <lastmod>2026-10-27T15:24:06.458Z</lastmod>
   </url>
   <url>
-    <loc>https://sta221-fa26.github.io/slides/20-logistic-regression.html</loc>
-    <lastmod>2026-11-10T01:30:58.505Z</lastmod>
+    <loc>https://sta221-fa26.github.io/slides/lab-project-proposal.html</loc>
+    <lastmod>2026-10-02T20:18:14.025Z</lastmod>
   </url>
   <url>
-    <loc>https://sta221-fa26.github.io/slides/20-logistic-regression-notes.html</loc>
-    <lastmod>2026-11-10T01:30:58.505Z</lastmod>
+    <loc>https://sta221-fa26.github.io/slides/12-exam-01-review.html</loc>
+    <lastmod>2026-10-01T14:50:28.653Z</lastmod>
   </url>
   <url>
-    <loc>https://sta221-fa26.github.io/slides/04-slr-matrix.html</loc>
-    <lastmod>2026-09-03T15:13:51.896Z</lastmod>
+    <loc>https://sta221-fa26.github.io/slides/12-exam-01-review-notes.html</loc>
+    <lastmod>2026-10-01T14:50:28.653Z</lastmod>
   </url>
   <url>
-    <loc>https://sta221-fa26.github.io/slides/04-slr-matrix-notes.html</loc>
-    <lastmod>2026-09-03T15:13:51.896Z</lastmod>
+    <loc>https://sta221-fa26.github.io/slides/16-variable-transformations.html</loc>
+    <lastmod>2026-10-22T14:38:55.293Z</lastmod>
   </url>
   <url>
-    <loc>https://sta221-fa26.github.io/slides/03-slr-model-evaluation.html</loc>
-    <lastmod>2026-09-02T13:25:19.022Z</lastmod>
+    <loc>https://sta221-fa26.github.io/slides/16-variable-transformations-notes.html</loc>
+    <lastmod>2026-10-22T14:38:55.293Z</lastmod>
   </url>
   <url>
-    <loc>https://sta221-fa26.github.io/slides/03-slr-model-evaluation-notes.html</loc>
-    <lastmod>2026-09-02T13:25:19.022Z</lastmod>
+    <loc>https://sta221-fa26.github.io/slides/21-exam-02-review.html</loc>
+    <lastmod>2026-11-16T16:45:33.588Z</lastmod>
   </url>
   <url>
-    <loc>https://sta221-fa26.github.io/slides/13-data-science-ethics.html</loc>
-    <lastmod>2026-10-08T15:33:02.979Z</lastmod>
+    <loc>https://sta221-fa26.github.io/slides/21-exam-02-review-notes.html</loc>
+    <lastmod>2026-11-16T16:45:33.588Z</lastmod>
   </url>
   <url>
-    <loc>https://sta221-fa26.github.io/slides/13-data-science-ethics-notes.html</loc>
-    <lastmod>2026-10-08T15:33:02.979Z</lastmod>
+    <loc>https://sta221-fa26.github.io/slides/08-inference.html</loc>
+    <lastmod>2026-09-17T15:27:42.029Z</lastmod>
   </url>
   <url>
-    <loc>https://sta221-fa26.github.io/slides/01-welcome.html</loc>
-    <lastmod>2026-08-26T15:08:11.982Z</lastmod>
+    <loc>https://sta221-fa26.github.io/slides/08-inference-notes.html</loc>
+    <lastmod>2026-09-17T15:27:42.029Z</lastmod>
   </url>
   <url>
-    <loc>https://sta221-fa26.github.io/slides/01-welcome-notes.html</loc>
-    <lastmod>2026-08-26T15:08:11.982Z</lastmod>
+    <loc>https://sta221-fa26.github.io/slides/lab-05.html</loc>
+    <lastmod>2026-10-26T14:01:54.987Z</lastmod>
   </url>
   <url>
-    <loc>https://sta221-fa26.github.io/slides/lab-04.html</loc>
-    <lastmod>2026-10-05T13:40:40.688Z</lastmod>
+    <loc>https://sta221-fa26.github.io/slides/24-final-exam-review.html</loc>
+    <lastmod>2026-11-30T16:21:22.399Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sta221-fa26.github.io/slides/24-final-exam-review-notes.html</loc>
+    <lastmod>2026-11-30T16:21:22.399Z</lastmod>
   </url>
   <url>
     <loc>https://sta221-fa26.github.io/slides/variance-inflation-factors.html</loc>
@@ -345,52 +349,64 @@
     <lastmod>2026-09-01T00:30:51.118Z</lastmod>
   </url>
   <url>
-    <loc>https://sta221-fa26.github.io/slides/lab-05.html</loc>
-    <lastmod>2026-10-26T14:01:54.987Z</lastmod>
+    <loc>https://sta221-fa26.github.io/slides/lab-04.html</loc>
+    <lastmod>2026-10-05T13:40:40.688Z</lastmod>
   </url>
   <url>
-    <loc>https://sta221-fa26.github.io/slides/08-inference-notes.html</loc>
-    <lastmod>2026-09-17T15:27:42.029Z</lastmod>
+    <loc>https://sta221-fa26.github.io/slides/01-welcome-notes.html</loc>
+    <lastmod>2026-08-26T15:08:11.982Z</lastmod>
   </url>
   <url>
-    <loc>https://sta221-fa26.github.io/slides/08-inference.html</loc>
-    <lastmod>2026-09-17T15:27:42.029Z</lastmod>
+    <loc>https://sta221-fa26.github.io/slides/01-welcome.html</loc>
+    <lastmod>2026-08-26T15:08:11.982Z</lastmod>
   </url>
   <url>
-    <loc>https://sta221-fa26.github.io/slides/21-exam-02-review-notes.html</loc>
-    <lastmod>2026-11-16T16:45:33.588Z</lastmod>
+    <loc>https://sta221-fa26.github.io/slides/13-data-science-ethics-notes.html</loc>
+    <lastmod>2026-10-08T15:33:02.979Z</lastmod>
   </url>
   <url>
-    <loc>https://sta221-fa26.github.io/slides/21-exam-02-review.html</loc>
-    <lastmod>2026-11-16T16:45:33.588Z</lastmod>
+    <loc>https://sta221-fa26.github.io/slides/13-data-science-ethics.html</loc>
+    <lastmod>2026-10-08T15:33:02.979Z</lastmod>
   </url>
   <url>
-    <loc>https://sta221-fa26.github.io/slides/16-variable-transformations-notes.html</loc>
-    <lastmod>2026-10-22T14:38:55.293Z</lastmod>
+    <loc>https://sta221-fa26.github.io/slides/03-slr-model-evaluation-notes.html</loc>
+    <lastmod>2026-09-02T13:25:19.022Z</lastmod>
   </url>
   <url>
-    <loc>https://sta221-fa26.github.io/slides/16-variable-transformations.html</loc>
-    <lastmod>2026-10-22T14:38:55.293Z</lastmod>
+    <loc>https://sta221-fa26.github.io/slides/03-slr-model-evaluation.html</loc>
+    <lastmod>2026-09-02T13:25:19.022Z</lastmod>
   </url>
   <url>
-    <loc>https://sta221-fa26.github.io/slides/12-exam-01-review-notes.html</loc>
-    <lastmod>2026-10-01T14:50:28.653Z</lastmod>
+    <loc>https://sta221-fa26.github.io/slides/04-slr-matrix-notes.html</loc>
+    <lastmod>2026-09-03T15:13:51.896Z</lastmod>
   </url>
   <url>
-    <loc>https://sta221-fa26.github.io/slides/12-exam-01-review.html</loc>
-    <lastmod>2026-10-01T14:50:28.653Z</lastmod>
+    <loc>https://sta221-fa26.github.io/slides/04-slr-matrix.html</loc>
+    <lastmod>2026-09-03T15:13:51.896Z</lastmod>
   </url>
   <url>
-    <loc>https://sta221-fa26.github.io/slides/lab-project-proposal.html</loc>
-    <lastmod>2026-10-02T20:18:14.025Z</lastmod>
+    <loc>https://sta221-fa26.github.io/slides/20-logistic-regression-notes.html</loc>
+    <lastmod>2026-11-10T01:30:58.505Z</lastmod>
   </url>
   <url>
-    <loc>https://sta221-fa26.github.io/slides/17-variable-transformations-notes.html</loc>
-    <lastmod>2026-10-27T15:24:06.458Z</lastmod>
+    <loc>https://sta221-fa26.github.io/slides/20-logistic-regression.html</loc>
+    <lastmod>2026-11-10T01:30:58.505Z</lastmod>
   </url>
   <url>
-    <loc>https://sta221-fa26.github.io/slides/17-variable-transformations-contd.html</loc>
-    <lastmod>2026-10-27T15:24:06.458Z</lastmod>
+    <loc>https://sta221-fa26.github.io/slides/07-mlr-interactions-notes.html</loc>
+    <lastmod>2026-09-15T17:11:18.247Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sta221-fa26.github.io/slides/07-mlr-interactions.html</loc>
+    <lastmod>2026-09-15T17:11:18.247Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sta221-fa26.github.io/slides/24-logistic-inference-notes.html</loc>
+    <lastmod>2026-11-30T16:21:23.207Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sta221-fa26.github.io/slides/24-logistic-inference.html</loc>
+    <lastmod>2026-11-30T16:21:23.207Z</lastmod>
   </url>
   <url>
     <loc>https://sta221-fa26.github.io/slides/sum-of-squares.html</loc>

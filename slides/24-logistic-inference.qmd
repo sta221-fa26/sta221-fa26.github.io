@@ -1,0 +1,450 @@
+---
+title: "Logistic Regression"
+subtitle: "Inference"
+author: "Prof. Maria Tackett"
+date: "December 1, 2026"
+date-format: "MMM DD, YYYY"
+footer: "[🔗 sta221-fa26.github.io](https://sta221-fa26.github.io)"
+logo: "../images/logo.png"
+format: 
+  revealjs: 
+    theme: slides.scss
+    multiplex: false
+    transition: fade
+    slide-number: true
+    incremental: false 
+    chalkboard: true
+    include-before: [ '<script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax: {enableAssistiveMml: false}});</script>']
+  html: 
+    output-file: 24-logistic-inference-notes.html
+html-math-method:
+  method: mathjax
+  url: "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+execute:
+  freeze: auto
+  echo: true
+knitr:
+  opts_chunk: 
+    R.options:      
+    width: 200
+bibliography: references.bib
+---
+
+```{r setup, include=FALSE, echo=FALSE}
+options(htmltools.dir.version = FALSE)
+knitr::opts_chunk$set(
+	fig.align = "center",
+	fig.height =5,
+	fig.width = 8,
+	message = FALSE,
+	warning = FALSE
+)
+```
+
+## Announcements {.midi}
+
+- HW 06 due Thursday, December 3 at 11:59pm
+
+- Final report + organized repo due Friday, December 4 at 11:59pm
+
+  - Grace period until December 6 at 11:59pm
+
+- Final exam: Saturday, December 12, 2 - 5pm
+
+## Course evaluations \[UPDATE\]
+
+Please share your feedback about the course!
+
+Course evaluations [**and**]{.underline} TA evaluations are open now until \[UPDATE\]
+
+- If the response rate is at least 80% on both course evaluations [**and**]{.underline} TA evaluations, everyone in the class will receive 0.5 points (out of 50) added to their final exam grade.
+
+- Check email for links to course and TA evaluations.
+
+## Topics
+
+- Inference for logistic regression
+
+## Computational setup
+
+```{r}
+#| echo: true
+#| warning: false
+#| message: false
+
+
+library(tidyverse)
+library(tidymodels)
+library(pROC)      
+library(knitr)
+library(kableExtra)
+
+# set default theme in ggplot2
+ggplot2::theme_set(ggplot2::theme_bw())
+```
+
+## Risk of coronary heart disease {.midi}
+
+This data set is from an ongoing cardiovascular study on residents of the town of Framingham, Massachusetts. We want to examine the relationship between various health characteristics and the risk of having heart disease.
+
+- `high_risk`:
+
+  - 1: High risk of having heart disease in next 10 years
+  - 0: Not high risk of having heart disease in next 10 years
+
+- `age`: Age at exam time (in years)
+
+- `totChol`: Total cholesterol (in mg/dL)
+
+- `currentSmoker`: 0 = nonsmoker, 1 = smoker
+
+- `education`: 1 = Some High School, 2 = High School or GED, 3 = Some College or Vocational School, 4 = College
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+
+
+heart_disease <- read_csv("data/framingham.csv") |>
+  select(age, education, TenYearCHD, totChol, currentSmoker) |>
+  drop_na() |>
+  mutate(
+    high_risk = as_factor(TenYearCHD),
+    education = as_factor(education),
+    currentSmoker = as_factor(currentSmoker)
+  )
+```
+
+## Modeling risk of coronary heart disease
+
+Using `age`, `totChol`, and `currentSmoker`
+
+```{r}
+#| echo: false
+high_risk_fit <- glm(high_risk ~ age + totChol + currentSmoker, 
+              data = heart_disease, family = "binomial")
+
+high_risk_fit2 <- glm(high_risk ~ age + totChol + currentSmoker + education, 
+              data = heart_disease, family = "binomial")
+
+tidy(high_risk_fit, conf.int = TRUE) |> 
+  kable(format = "markdown", digits = 3)
+```
+
+# Review: Drop-in-deviance test
+
+## Deviance {.midi}
+
+The **deviance** is a measure of the degree to which the predicted values are different from the observed values (compares the current model to a "saturated" model)
+
+In logistic regression,
+
+$$
+D = -2 \log L 
+$$
+
+<br>
+
+$D \sim \chi^2_{n - p - 1}$ ($D$ follows a Chi-square distribution with $n - p - 1$ degrees of freedom)[^1]
+
+[^1]: See @wilks1935likelihood for explanation of why -2 is included.
+
+<br>
+
+Note: $n - p - 1$ = the degrees of freedom associated with the error in the model (like residuals)
+
+## $\chi^2$ distribution
+
+```{r}
+#| echo: false
+#| fig-height: 6
+
+x <- seq(from =0, to = 10, length = 100)
+
+# Evaluate the densities
+y_1 <- dchisq(x, 1)
+y_2 <- dchisq(x,2)
+y_3 <- dchisq(x,3)
+y_4 <- dchisq(x,5)
+
+# Plot the densities
+plot(x, y_1, col = 1, type = "l", ylab="",lwd=3, ylim = c(0, 0.5), 
+     main  = "Chi-square Distribution")
+lines(x,y_2, col = 2,lwd=3)
+lines(x, y_3, col = 3,lwd=3)
+lines(x, y_4, col = 4,lwd=3)
+
+# Add the legend
+legend("topright",
+       c("df = 1", "df = 2 ", "df = 3", "df = 5"), 
+       col = c(1, 2, 3, 4), lty = 1)
+```
+
+## Testing a subset of coefficients
+
+- Suppose there are two models:
+
+  - **Reduced Model** $(H_0)$: includes predictors $x_1, \ldots, x_q$
+
+  - **Full Model** $(H_a)$: includes predictors $x_1, \ldots, x_q, x_{q+1}, \ldots, x_p$
+
+- We can use a **drop-in-deviance test** to determine if any of the new predictors are useful
+
+. . .
+
+$$
+\begin{aligned}
+&H_0: \beta_{q+1} = \dots = \beta_p = 0\\
+&H_a: \beta_j \neq 0 \text{ for at least one }j
+\end{aligned}
+$$
+
+## Drop-in-deviance test statistic {.midi}
+
+$$
+\begin{aligned}
+&H_0: \beta_{q+1} = \dots = \beta_p = 0\\
+&H_a: \beta_j \neq 0 \text{ for at least one }j
+\end{aligned}
+$$
+
+. . .
+
+Let $L_0$ and $L_a$ be the likelihood functions of the model under $H_0$ and $H_a$, respectively. The **test statistic** is
+
+$$
+\begin{aligned}
+G = D_0 - D_a &= (-2 \log L_0) - (-2 \log L_a) \\
+& = -2(\log L_0 - \log L_a)
+\end{aligned}
+$$\
+
+## Computing p-value
+
+:::: midi
+::: incremental
+- When $n$ is large, $G \sim \chi^2_{\Delta df}$, ( $G$ follows a Chi-square distribution with $\Delta df$ degrees of freedom), where $\Delta df$ is the number of parameters being tested (the difference in number of parameters between the full and reduced model).
+
+- The p-value is computed as $P(\chi^2 > G)$ using a $\chi_{\Delta df}^2$ distribution
+
+- Large values of $G$ (small p-values) indicate at least one $\beta_j$ is non-zero
+:::
+::::
+
+## Example: Include `education`?
+
+Do we want to include `education` in the model?
+
+- Reduced model: `age`, `totChol`, `currentSmoker`
+
+- Full model: `age`, `totChol`, `currentSmoker` , `education`
+
+. . .
+
+$$
+\begin{aligned}
+&H_0: \beta_{ed2} = \beta_{ed3} = \beta_{ed4} = 0 \\
+&H_a: \beta_j \neq 0 \text{ for at least one }j
+\end{aligned}
+$$
+
+## Example: Include `education`? 
+
+```{r}
+#| code-fold: true
+
+reduced_model <- glm(high_risk ~ age + totChol + currentSmoker, 
+                     data = heart_disease, family = "binomial")
+
+full_model <- glm(high_risk ~ age + totChol + currentSmoker + education, 
+                  data = heart_disease, family = "binomial")
+
+anova(reduced_model, full_model, test = "Chisq") |> 
+  tidy() |> 
+  kable(digits = 3)
+
+```
+
+## Use drop-in-deviance test for interactions {.midi}
+
+```{r}
+#| echo: false
+
+new_model <- glm(high_risk ~ age + totChol + currentSmoker + currentSmoker*age + currentSmoker * totChol, data = heart_disease, family = "binomial")
+
+anova(reduced_model, new_model, test = "Chisq") |>
+  tidy() |>
+  kable(digits = 3)
+
+```
+
+# Inference for an individual coefficient
+
+## Distribution of $\hat{\boldsymbol{\beta}}$
+
+When $n$ is large,
+
+$$
+E(\hat{\boldsymbol{\beta}}) = \boldsymbol{\beta} \qquad Var(\hat{\boldsymbol{\beta}}) = (\mathbf{X}^\mathsf{T}\mathbf{V}\mathbf{X})^{-1}
+$$
+
+where $\mathbf{V}$ is a $n\times n$ diagonal matrix, such that $V_{ii}$ is the estimated variance for the $i^{th}$ observation
+
+## Distribution of $\hat{\boldsymbol{\beta}}$
+
+When $n$ is large, $\hat{\boldsymbol{\beta}}$ is normally distributed
+
+<br>
+
+::: question
+How do we know $\hat{\boldsymbol{\beta}}$ is normally distributed for large $n$?
+:::
+
+<br>
+
+. . .
+
+$$\hat{\boldsymbol{\beta}} \hspace{1mm} \overset{\text{approx}}{\sim} N(\boldsymbol{\beta}, (\mathbf{X}^\mathsf{T}\mathbf{V}\mathbf{X})^{-1}) $$
+
+## Test for a single coefficient
+
+**Hypotheses:** $H_0: \beta_j = 0 \hspace{2mm} \text{ vs } \hspace{2mm} H_a: \beta_j \neq 0$, given the other variables in the model
+
+. . .
+
+**(Wald) Test Statistic:** $$z = \frac{\hat{\beta}_j - 0}{SE_{\hat{\beta}_j}}$$
+
+where $SE_{\hat{\beta}_j}$ is the square root of the $j^{th}$ diagonal element of $Var(\hat{\boldsymbol{\beta}})$
+
+. . .
+
+**P-value:** $P(|Z| > |z|)$, where $Z \sim N(0, 1)$, the Standard Normal distribution
+
+## Coefficient for `age` {.midi}
+
+```{r}
+#| label: risk-model-age-highlight
+#| echo: false
+
+heart_disease_fit <- glm(high_risk ~ age + totChol + currentSmoker, 
+              data = heart_disease, family = "binomial")
+
+tidy(heart_disease_fit, conf.int = TRUE) |> 
+  kable(digits = 4) |>
+  row_spec(2, background = "#D9E3E4")
+```
+
+. . .
+
+**Hypotheses:**
+
+$$
+H_0: \beta_{age} = 0 \hspace{2mm} \text{ vs } \hspace{2mm} H_a: \beta_{age} \neq 0
+$$, given total cholesterol and smoking status are in the model.
+
+## Coefficient for `age` {.midi}
+
+```{r}
+#| echo: false
+#| ref.label: risk-model-age-highlight
+```
+
+**Test statistic:**
+
+$$z = \frac{ 0.0825  - 0}{0.0057} 
+$$
+
+## Coefficient for `age` {.midi}
+
+```{r}
+#| echo: false
+#| ref.label: risk-model-age-highlight
+```
+
+**P-value:**
+
+$$P(|Z| > |14.343|) \approx 0
+$$
+
+. . .
+
+```{r}
+2 * pnorm(14.343,lower.tail = FALSE)
+```
+
+## Coefficient for `age` {.midi}
+
+```{r}
+#| echo: false
+#| ref.label: risk-model-age-highlight
+```
+
+**Conclusion:**
+
+The p-value is very small, so we reject $H_0$. The data provide sufficient evidence that age is a statistically significant predictor of whether someone is high risk of having heart disease, after accounting for total cholesterol and smoking status.
+
+## Confidence interval for $\beta_j$
+
+We can calculate the **C% confidence interval** for $\beta_j$ as the following:
+
+$$
+\Large{\hat{\beta}_j \pm z^* \times SE_{\hat{\beta}_j}}
+$$
+
+where $z^*$ is calculated from the $N(0,1)$ distribution
+
+. . .
+
+This is an interval for the change in the log-odds for every one unit increase in $x_j$
+
+## Interpretation in terms of the odds
+
+The change in **odds** for every one unit increase in $x_j$.
+
+$$
+\Large{\exp\{\hat{\beta}_j \pm z^* \times SE_{\hat{\beta}_j}\}}
+$$
+
+. . .
+
+**Interpretation:** We are $C\%$ confident that for every one unit increase in $x_j$, the odds multiply by a factor of $\exp\{\hat{\beta}_j - z^* \times SE_{\hat{\beta}_j}\}$ to $\exp\{\hat{\beta}_j + z^* \times SE_{\hat{\beta}_j}\}$, holding all else constant.
+
+## CI for `age`
+
+```{r}
+#| echo: false
+#| ref.label: risk-model-age-highlight
+```
+
+::: question
+Interpret the 95% confidence interval for `age` in terms of the **odds** of being high risk for heart disease.
+:::
+
+## Overview of testing coefficients
+
+**Test a single coefficient**
+
+- Drop-in-deviance test
+
+- Wald hypothesis test and confidence interval
+
+. . .
+
+**Test a subset of coefficients**
+
+- Drop-in-deviance test
+
+. . .
+
+Can use AIC and BIC to compare models in both scenarios
+
+## Recap
+
+- Inference for logistic regression
+
+  - Inference for a subset of coefficients
+
+  - Inference fo ran individual coefficient
+
+## References

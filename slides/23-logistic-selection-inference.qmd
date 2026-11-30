@@ -404,7 +404,7 @@ Based on BIC, which model do you select?
 ## Guidelines for using AIC and BIC
 
 | Strength of evidence in favor of $M_2$ | $AIC_{M_1} - AIC_{M_2}$[^3] | $BIC_{M_1} - BIC_{M_2}$[^4] |
-|--------------------------|-----------------------|------------------------|
+|----|----|----|
 | None | 0 - 2 | 0 - 2 |
 | Weak | 2 - 7 | 2 - 6 |
 | Strong | 7 - 10 | 6 - 10 |
