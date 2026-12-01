@@ -49,9 +49,11 @@ knitr::opts_chunk$set(
 
   - Grace period until December 6 at 11:59pm
 
-- Final exam: Saturday, December 12, 2 - 5pm
+- Course & TA evaluations open until December 7 at 11:59pm
 
-## Course evaluations
+- Final exam on Saturday, December 12, 2 - 5pm
+
+## Course & TA evaluations
 
 Please share your feedback about the course!
 
@@ -438,13 +440,5 @@ Interpret the 95% confidence interval for `age` in terms of the **odds** of bein
 . . .
 
 Can use AIC and BIC to compare models in both scenarios
-
-## Recap
-
-- Inference for logistic regression
-
-  - Inference for a subset of coefficients
-
-  - Inference fo ran individual coefficient
 
 ## References

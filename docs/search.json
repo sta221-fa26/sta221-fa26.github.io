@@ -4376,20 +4376,6 @@
     "text": "Reminder: Tips for working on a team\n\nDo not pressure each other to finish early; use the time wisely to really learn the material and produce a quality report.\nThe labs are structured to help you learn the steps of a data analysis. Do not split up the lab among the team members; work on it together in its entirety.\nEveryone has something to contribute! Use the lab groups as an opportunity to share ideas and learn from each other.\nEvery team member will submit their own lab write up by the end of the lab session"
   },
   {
-    "objectID": "slides/24-final-exam-review.html#project",
-    "href": "slides/24-final-exam-review.html#project",
-    "title": "Final exam review",
-    "section": "Project",
-    "text": "Project\nAny questions about the project?"
-  },
-  {
-    "objectID": "slides/24-final-exam-review.html#course-evaluations",
-    "href": "slides/24-final-exam-review.html#course-evaluations",
-    "title": "Final exam review",
-    "section": "Course evaluations",
-    "text": "Course evaluations\nPlease share your feedback about the course!\nCourse evaluations and TA evaluations are open now until April 25 at 11:59pm.\n\nIf the response rate is at least 80% on both course evaluations and TA evaluations, everyone in the class will receive 0.5 points (out of 50) added to their final exam grade.\nCheck email for links to course and TA evaluations."
-  },
-  {
     "objectID": "slides/24-final-exam-review.html#final-exam",
     "href": "slides/24-final-exam-review.html#final-exam",
     "title": "Final exam review",
@@ -4485,28 +4471,14 @@
     "href": "slides/24-final-exam-review-notes.html",
     "title": "Final exam review",
     "section": "",
-    "text": "Any questions about the project?"
-  },
-  {
-    "objectID": "slides/24-final-exam-review-notes.html#project",
-    "href": "slides/24-final-exam-review-notes.html#project",
-    "title": "Final exam review",
-    "section": "",
-    "text": "Any questions about the project?"
-  },
-  {
-    "objectID": "slides/24-final-exam-review-notes.html#course-evaluations",
-    "href": "slides/24-final-exam-review-notes.html#course-evaluations",
-    "title": "Final exam review",
-    "section": "Course evaluations",
-    "text": "Course evaluations\nPlease share your feedback about the course!\nCourse evaluations and TA evaluations are open now until April 25 at 11:59pm.\n\nIf the response rate is at least 80% on both course evaluations and TA evaluations, everyone in the class will receive 0.5 points (out of 50) added to their final exam grade.\nCheck email for links to course and TA evaluations."
+    "text": "Saturday, December 12, 2 - 5pm\nCumulative exam covering content from the full semester with focus on logistic regression\nFormat similar to Exam 01 and Exam 02\nOfficial university documentation or dean’s excuse required to excuse the exam\nCan bring one page (front and back) of handwritten notes written directly on paper"
   },
   {
     "objectID": "slides/24-final-exam-review-notes.html#final-exam",
     "href": "slides/24-final-exam-review-notes.html#final-exam",
     "title": "Final exam review",
-    "section": "Final exam",
-    "text": "Final exam\n\nSaturday, December 12, 2 - 5pm\nCumulative exam covering content from the full semester with focus on logistic regression\nFormat similar to Exam 01 and Exam 02\nOfficial university documentation or dean’s excuse required to excuse the exam\nCan bring one page (front and back) of handwritten notes written directly on paper"
+    "section": "",
+    "text": "Saturday, December 12, 2 - 5pm\nCumulative exam covering content from the full semester with focus on logistic regression\nFormat similar to Exam 01 and Exam 02\nOfficial university documentation or dean’s excuse required to excuse the exam\nCan bring one page (front and back) of handwritten notes written directly on paper"
   },
   {
     "objectID": "slides/24-final-exam-review-notes.html#topics",
@@ -11846,21 +11818,21 @@
     "href": "slides/24-logistic-inference-notes.html",
     "title": "Logistic Regression",
     "section": "",
-    "text": "HW 06 due Thursday, December 3 at 11:59pm\nFinal report + organized repo due Friday, December 4 at 11:59pm\n\nGrace period until December 6 at 11:59pm\n\nFinal exam: Saturday, December 12, 2 - 5pm"
+    "text": "HW 06 due Thursday, December 3 at 11:59pm\nFinal report + organized repo due Friday, December 4 at 11:59pm\n\nGrace period until December 6 at 11:59pm\n\nCourse & TA evaluations open until December 7 at 11:59pm\nFinal exam on Saturday, December 12, 2 - 5pm"
   },
   {
     "objectID": "slides/24-logistic-inference-notes.html#announcements",
     "href": "slides/24-logistic-inference-notes.html#announcements",
     "title": "Logistic Regression",
     "section": "",
-    "text": "HW 06 due Thursday, December 3 at 11:59pm\nFinal report + organized repo due Friday, December 4 at 11:59pm\n\nGrace period until December 6 at 11:59pm\n\nFinal exam: Saturday, December 12, 2 - 5pm"
+    "text": "HW 06 due Thursday, December 3 at 11:59pm\nFinal report + organized repo due Friday, December 4 at 11:59pm\n\nGrace period until December 6 at 11:59pm\n\nCourse & TA evaluations open until December 7 at 11:59pm\nFinal exam on Saturday, December 12, 2 - 5pm"
   },
   {
-    "objectID": "slides/24-logistic-inference-notes.html#course-evaluations",
-    "href": "slides/24-logistic-inference-notes.html#course-evaluations",
+    "objectID": "slides/24-logistic-inference-notes.html#course-ta-evaluations",
+    "href": "slides/24-logistic-inference-notes.html#course-ta-evaluations",
     "title": "Logistic Regression",
-    "section": "Course evaluations",
-    "text": "Course evaluations\nPlease share your feedback about the course!\nCourse evaluations and TA evaluations are open now until December 7 at 11:59pm\n\nIf the response rate is at least 80% on both course evaluations and TA evaluations, everyone in the class will receive 1% point on the final exam grade\nCheck email for links to course and TA evaluations."
+    "section": "Course & TA evaluations",
+    "text": "Course & TA evaluations\nPlease share your feedback about the course!\nCourse evaluations and TA evaluations are open now until December 7 at 11:59pm\n\nIf the response rate is at least 80% on both course evaluations and TA evaluations, everyone in the class will receive 1% point on the final exam grade\nCheck email for links to course and TA evaluations."
   },
   {
     "objectID": "slides/24-logistic-inference-notes.html#topics",
@@ -12024,13 +11996,6 @@
     "text": "Overview of testing coefficients\nTest a single coefficient\n\nDrop-in-deviance test\nWald hypothesis test and confidence interval\n\n. . .\nTest a subset of coefficients\n\nDrop-in-deviance test\n\n. . .\nCan use AIC and BIC to compare models in both scenarios"
   },
   {
-    "objectID": "slides/24-logistic-inference-notes.html#recap",
-    "href": "slides/24-logistic-inference-notes.html#recap",
-    "title": "Logistic Regression",
-    "section": "Recap",
-    "text": "Recap\n\nInference for logistic regression\n\nInference for a subset of coefficients\nInference fo ran individual coefficient"
-  },
-  {
     "objectID": "slides/24-logistic-inference-notes.html#footnotes",
     "href": "slides/24-logistic-inference-notes.html#footnotes",
     "title": "Logistic Regression",
@@ -12042,14 +12007,14 @@
     "href": "slides/24-logistic-inference.html#announcements",
     "title": "Logistic Regression",
     "section": "Announcements",
-    "text": "Announcements\n\nHW 06 due Thursday, December 3 at 11:59pm\nFinal report + organized repo due Friday, December 4 at 11:59pm\n\nGrace period until December 6 at 11:59pm\n\nFinal exam: Saturday, December 12, 2 - 5pm"
+    "text": "Announcements\n\nHW 06 due Thursday, December 3 at 11:59pm\nFinal report + organized repo due Friday, December 4 at 11:59pm\n\nGrace period until December 6 at 11:59pm\n\nCourse & TA evaluations open until December 7 at 11:59pm\nFinal exam on Saturday, December 12, 2 - 5pm"
   },
   {
-    "objectID": "slides/24-logistic-inference.html#course-evaluations",
-    "href": "slides/24-logistic-inference.html#course-evaluations",
+    "objectID": "slides/24-logistic-inference.html#course-ta-evaluations",
+    "href": "slides/24-logistic-inference.html#course-ta-evaluations",
     "title": "Logistic Regression",
-    "section": "Course evaluations",
-    "text": "Course evaluations\nPlease share your feedback about the course!\nCourse evaluations and TA evaluations are open now until December 7 at 11:59pm\n\nIf the response rate is at least 80% on both course evaluations and TA evaluations, everyone in the class will receive 1% point on the final exam grade\nCheck email for links to course and TA evaluations."
+    "section": "Course & TA evaluations",
+    "text": "Course & TA evaluations\nPlease share your feedback about the course!\nCourse evaluations and TA evaluations are open now until December 7 at 11:59pm\n\nIf the response rate is at least 80% on both course evaluations and TA evaluations, everyone in the class will receive 1% point on the final exam grade\nCheck email for links to course and TA evaluations."
   },
   {
     "objectID": "slides/24-logistic-inference.html#topics",
@@ -12211,13 +12176,6 @@
     "title": "Logistic Regression",
     "section": "Overview of testing coefficients",
     "text": "Overview of testing coefficients\nTest a single coefficient\n\nDrop-in-deviance test\nWald hypothesis test and confidence interval\n\n\nTest a subset of coefficients\n\nDrop-in-deviance test\n\n\n\nCan use AIC and BIC to compare models in both scenarios"
-  },
-  {
-    "objectID": "slides/24-logistic-inference.html#recap",
-    "href": "slides/24-logistic-inference.html#recap",
-    "title": "Logistic Regression",
-    "section": "Recap",
-    "text": "Recap\n\nInference for logistic regression\n\nInference for a subset of coefficients\nInference fo ran individual coefficient"
   },
   {
     "objectID": "slides/24-logistic-inference.html#references",
