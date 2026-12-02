@@ -160,28 +160,6 @@ Prof.&nbsp;Maria Tackett
 <li><p>Final exam on Saturday, December 12, 2 - 5pm</p></li>
 </ul>
 </section>
-<section id="sum-of-squares" class="slide level2">
-<h2>Sum of squares</h2>
-<p><span class="math display">\[
-\text{Show }\hspace{1mm} SSR = \mathbf{y}^\mathsf{T}\mathbf{y} - \hat{\boldsymbol{\beta}}^\mathsf{T}\mathbf{X}^\mathsf{T}\mathbf{y}
-\]</span></p>
-</section>
-<section id="types-of-predictors" class="slide level2">
-<h2>Types of predictors</h2>
-<ul>
-<li><p>Why might we use centered predictors in a model?</p></li>
-<li><p>Why might we use standardized predictors in a model?</p></li>
-</ul>
-</section>
-<section id="logistic-regression-response-variable" class="slide level2">
-<h2>Logistic regression response variable</h2>
-<p><span class="math inline">\(Y\)</span> is a binary response variable.</p>
-<ul>
-<li><p>What is the distribution of <span class="math inline">\(Y\)</span>?</p></li>
-<li><p>What is the variance of <span class="math inline">\(y_i\)</span>, given the logistic regression model?</p></li>
-<li><p>Why doesn’t constant variance hold for logistic regression?</p></li>
-</ul>
-</section>
 <section id="logistic-regression" class="slide level2">
 <h2>Logistic regression</h2>
 <p>Using data from 147 adults, we wish to fit a logistic regression model using whether not the individual is a birdkeeper (Yes, No) to predict the odds they are diagnosed with lung cancer.</p>
@@ -220,10 +198,12 @@ Prof.&nbsp;Maria Tackett
 </div>
 </div>
 </div><div class="column" style="width:50%;">
+<div class="question">
 <ul>
 <li><p>Explain what -1.386 tells us.</p></li>
 <li><p>Explain what 1.356 tells us.</p></li>
 </ul>
+</div>
 </div></div>
 </section>
 <section id="logistic-regression-odds-ratios" class="slide level2">
@@ -256,29 +236,26 @@ Prof.&nbsp;Maria Tackett
 </section>
 <section id="roc-curve-auc" class="slide level2">
 <h2>ROC Curve + AUC</h2>
-<p>Now let’s consider a model for the odds of cancer diagnosis using <code>age</code> and <code>birdkeeping</code>. The ROC curve and AUC for the model are below.</p>
+<p>Now let’s consider a model for the odds of cancer diagnosis using <code>age</code> and <code>birdkeeping</code>. The AUC is <code>round(bird_model_auc, 3)</code>.</p>
 <div class="columns">
 <div class="column" style="width:50%;">
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="25-final-exam-review-contd_files/figure-revealjs/unnamed-chunk-4-1.png" class="quarto-figure quarto-figure-center" width="768"></p>
+<p><img data-src="25-final-exam-review-contd_files/figure-revealjs/unnamed-chunk-5-1.png" class="quarto-figure quarto-figure-center" width="768"></p>
 </figure>
 </div>
-</div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 1 × 3
-  .metric .estimator .estimate
-  &lt;chr&gt;   &lt;chr&gt;          &lt;dbl&gt;
-1 roc_auc binary         0.672</code></pre>
 </div>
 </div>
 </div><div class="column" style="width:50%;">
 <div class="question">
+<p>One point on the curve is</p>
 <ul>
-<li>One point on the curve is sensitivity = 0.694 and 1 - specificity = 0.439. Explain what these values mean in the context of the data.</li>
+<li>sensitivity = 0.694</li>
+<li>1 - specificity = 0.439.</li>
 </ul>
+<p>Explain what these values mean in the context of the data.</p>
 </div>
 </div></div>
 </section>
@@ -367,13 +344,18 @@ Prof.&nbsp;Maria Tackett
 <li><code>category</code>: the furniture category (Chairs, Outdoor furniture, Tables &amp; desks)</li>
 </ul>
 </section>
-<section id="variable-transformations---model" class="slide level2">
-<h2>Variable transformations - Model</h2>
+<section id="variable-transformations-1" class="slide level2">
+<h2>Variable transformations</h2>
 <div>
-<p>We tried a model using the original variable <code>price</code> as the response, but we determined a log transformation is needed on the response variable based on the plot of residuals versus predicted values. Sketch the plot that led to this conclusion.</p>
+<p>We tried a model using the original variable <code>price</code> as the response, but we determined a log transformation is needed on the response variable based on the plot of residuals versus predicted values.</p>
+</div>
+<div class="question">
+<div>
+<p>Sketch the plot that led to this conclusion.</p>
+</div>
 </div>
 </section>
-<section id="variable-transformations-1" class="slide level2">
+<section id="variable-transformations-2" class="slide level2">
 <h2>Variable transformations</h2>
 <p>The model with <code>log(price)</code> as the response variable is below.</p>
 <div class="cell" data-layout-align="center">
@@ -456,6 +438,23 @@ Prof.&nbsp;Maria Tackett
 <ul>
 <li><p>Interpret the coefficient of <code>height</code> in the terms of the price.</p></li>
 <li><p>Interpret the coefficient of <code>width:categoryChairs</code> in terms of the price.</p></li>
+</ul>
+</div>
+</section>
+<section id="sum-of-squares" class="slide level2">
+<h2>Sum of squares</h2>
+<div class="question">
+<p><span class="math display">\[
+\text{Show }\hspace{1mm} SSR = \mathbf{y}^\mathsf{T}\mathbf{y} - \hat{\boldsymbol{\beta}}^\mathsf{T}\mathbf{X}^\mathsf{T}\mathbf{y}
+\]</span></p>
+</div>
+</section>
+<section id="types-of-predictors" class="slide level2">
+<h2>Types of predictors</h2>
+<div class="question">
+<ul>
+<li><p>Why might we use centered predictors in a model?</p></li>
+<li><p>Why might we use standardized predictors in a model?</p></li>
 </ul>
 </div>
 

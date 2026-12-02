@@ -56,29 +56,7 @@ library(knitr)
 
 - Final exam on Saturday, December 12, 2 - 5pm
 
-## Sum of squares
-
-$$
-\text{Show }\hspace{1mm} SSR = \mathbf{y}^\mathsf{T}\mathbf{y} - \hat{\boldsymbol{\beta}}^\mathsf{T}\mathbf{X}^\mathsf{T}\mathbf{y}
-$$
-
-## Types of predictors
-
-- Why might we use centered predictors in a model?
-
-- Why might we use standardized predictors in a model?
-
-## Logistic regression response variable
-
-$Y$ is a binary response variable.
-
-- What is the distribution of $Y$?
-
-- What is the variance of $y_i$, given the logistic regression model?
-
-- Why doesn't constant variance hold for logistic regression?
-
-## Logistic regression 
+## Logistic regression
 
 ```{r}
 #| echo: false
@@ -105,7 +83,7 @@ $$
 \log\big(\frac{\pi_i}{1 - \pi_i}\big)= \beta_0 + \beta_1 ~ \text{birdYes}_i
 $$
 
-::::: columns
+:::::: columns
 ::: {.column width="50%"}
 ```{r}
 #| echo: false
@@ -118,12 +96,14 @@ tidy(bird_model) |>
 ```
 :::
 
-::: {.column width="50%"}
+:::: {.column width="50%"}
+::: question
 - Explain what -1.386 tells us.
 
 - Explain what 1.356 tells us.
 :::
-:::::
+::::
+::::::
 
 ## Logistic regression odds ratios
 
@@ -141,12 +121,8 @@ df |>
 
 ## ROC Curve + AUC
 
-Now let's consider a model for the odds of cancer diagnosis using `age` and `birdkeeping`. The ROC curve and AUC for the model are below.
-
-:::::: columns
-::: {.column width="50%"}
 ```{r}
-#| echo: false
+#| echo: false 
 
 bird_model_2 <- glm(cancer ~ age + bird, data = df, 
                     family = "binomial")
@@ -157,19 +133,35 @@ roc_curve_data <- bird_model_2_aug |>
   roc_curve(cancer, .fitted, 
             event_level = "second") 
 
+
+bird_model_auc <- bird_model_2_aug |>
+  roc_auc(cancer, .fitted,
+          event_level = "second"
+  ) |> 
+  pull(.estimate)
+```
+
+Now let's consider a model for the odds of cancer diagnosis using `age` and `birdkeeping`. The AUC is `round(bird_model_auc, 3)`.
+
+:::::: columns
+::: {.column width="50%"}
+```{r}
+#| echo: false
+
 # plot roc curve
 autoplot(roc_curve_data)
 
-bird_model_2_aug |>
-  roc_auc(cancer, .fitted,
-          event_level = "second"
-  )
 ```
 :::
 
 :::: {.column width="50%"}
 ::: question
-- One point on the curve is sensitivity = 0.694 and 1 - specificity = 0.439. Explain what these values mean in the context of the data.
+One point on the curve is
+
+- sensitivity = 0.694
+- 1 - specificity = 0.439.
+
+Explain what these values mean in the context of the data.
 :::
 ::::
 ::::::
@@ -205,7 +197,7 @@ anova(model1, model1_full, test = "Chisq") |>
 - How would do we know the p-value will be very small?
 :::
 
-## Maximum likelihood estimation 
+## Maximum likelihood estimation
 
 ::: question
 Find the MLE for $\boldsymbol{\beta}$ for the linear regression model
@@ -248,11 +240,17 @@ We are interested in exploring the price of furniture at Ikea, a large furniture
 - `height`: Height of the item in centimeters
 - `category`: the furniture category (Chairs, Outdoor furniture, Tables & desks)
 
-## Variable transformations - Model 
+## Variable transformations
 
 ::: {}
-We tried a model using the original variable `price` as the response, but we determined a log transformation is needed on the response variable based on the plot of residuals versus predicted values. Sketch the plot that led to this conclusion.
+We tried a model using the original variable `price` as the response, but we determined a log transformation is needed on the response variable based on the plot of residuals versus predicted values.
 :::
+
+:::: question
+::: {}
+Sketch the plot that led to this conclusion.
+:::
+::::
 
 ## Variable transformations
 
@@ -274,4 +272,20 @@ tidy(model1_ikea) |>
 - Interpret the coefficient of `height` in the terms of the price.
 
 - Interpret the coefficient of `width:categoryChairs` in terms of the price.
+:::
+
+## Sum of squares
+
+::: question
+$$
+\text{Show }\hspace{1mm} SSR = \mathbf{y}^\mathsf{T}\mathbf{y} - \hat{\boldsymbol{\beta}}^\mathsf{T}\mathbf{X}^\mathsf{T}\mathbf{y}
+$$
+:::
+
+## Types of predictors
+
+::: question
+- Why might we use centered predictors in a model?
+
+- Why might we use standardized predictors in a model?
 :::
