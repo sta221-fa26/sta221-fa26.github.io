@@ -13617,5 +13617,131 @@
       "Computing",
       "Troubleshooting"
     ]
+  },
+  {
+    "objectID": "slides/25-final-exam-review-contd.html#announcements",
+    "href": "slides/25-final-exam-review-contd.html#announcements",
+    "title": "Final exam review cont’d",
+    "section": "Announcements",
+    "text": "Announcements\n\nHW 06 due TODAY at 11:59pm\nFinal report + organized repo due Friday, December 4 at 11:59pm\n\nGrace period until December 6 at 11:59pm\n\nCourse & TA evaluations open until December 7 at 11:59pm\nFinal exam on Saturday, December 12, 2 - 5pm"
+  },
+  {
+    "objectID": "slides/25-final-exam-review-contd.html#sum-of-squares",
+    "href": "slides/25-final-exam-review-contd.html#sum-of-squares",
+    "title": "Final exam review cont’d",
+    "section": "Sum of squares",
+    "text": "Sum of squares\n\\[\n\\text{Show }\\hspace{1mm} SSR = \\mathbf{y}^\\mathsf{T}\\mathbf{y} - \\hat{\\boldsymbol{\\beta}}^\\mathsf{T}\\mathbf{X}^\\mathsf{T}\\mathbf{y}\n\\]"
+  },
+  {
+    "objectID": "slides/25-final-exam-review-contd.html#types-of-predictors",
+    "href": "slides/25-final-exam-review-contd.html#types-of-predictors",
+    "title": "Final exam review cont’d",
+    "section": "Types of predictors",
+    "text": "Types of predictors\n\nWhy might we use centered predictors in a model?\nWhy might we use standardized predictors in a model?"
+  },
+  {
+    "objectID": "slides/25-final-exam-review-contd.html#logistic-regression-response-variable",
+    "href": "slides/25-final-exam-review-contd.html#logistic-regression-response-variable",
+    "title": "Final exam review cont’d",
+    "section": "Logistic regression response variable",
+    "text": "Logistic regression response variable\n\\(Y\\) is a binary response variable.\n\nWhat is the distribution of \\(Y\\)?\nWhat is the variance of \\(y_i\\), given the logistic regression model?\nWhy doesn’t constant variance hold for logistic regression?"
+  },
+  {
+    "objectID": "slides/25-final-exam-review-contd.html#logistic-regression-coefficients",
+    "href": "slides/25-final-exam-review-contd.html#logistic-regression-coefficients",
+    "title": "Final exam review cont’d",
+    "section": "Logistic regression coefficients",
+    "text": "Logistic regression coefficients\nLet \\(\\pi_i\\) be the probability an individual is diagnosed with lung cancer. We fit the model\n\\[\n\\log\\Big(\\frac{\\hat{\\pi}_i}{1-\\hat{\\pi}_i}\\Big) = \\hat{\\beta}_0 + \\hat{\\beta}_1 \\text{birdkeepingYes}\n\\]\n\n\n\n\n\n\n\nterm\nestimate\n\n\n\n\n(Intercept)\n-1.386\n\n\nbirdYes\n1.356\n\n\n\n\n\n\n\nExplain what -1.386 tells us.\nExplain what 1.356 tells us."
+  },
+  {
+    "objectID": "slides/25-final-exam-review-contd.html#logistic-regression-odds-ratios",
+    "href": "slides/25-final-exam-review-contd.html#logistic-regression-odds-ratios",
+    "title": "Final exam review cont’d",
+    "section": "Logistic regression odds ratios",
+    "text": "Logistic regression odds ratios\n\n\n\n\n\nBirdkeeping\nCancer\nNo Cancer\n\n\n\n\nNo\n16\n64\n\n\nYes\n33\n34"
+  },
+  {
+    "objectID": "slides/25-final-exam-review-contd.html#roc-curve-auc",
+    "href": "slides/25-final-exam-review-contd.html#roc-curve-auc",
+    "title": "Final exam review cont’d",
+    "section": "ROC Curve + AUC",
+    "text": "ROC Curve + AUC\nNow let’s consider a model for the odds of cancer diagnosis using age and birdkeeping. The ROC curve and AUC for the model are below.\n\n\n\n\n\n\n\n\n\n\n\n# A tibble: 1 × 3\n  .metric .estimator .estimate\n  &lt;chr&gt;   &lt;chr&gt;          &lt;dbl&gt;\n1 roc_auc binary         0.672\n\n\n\n\n\nOne point on the curve is sensitivity = 0.694 and 1 - specificity = 0.439. Explain what these values mean in the context of the data."
+  },
+  {
+    "objectID": "slides/25-final-exam-review-contd.html#logistic-regression",
+    "href": "slides/25-final-exam-review-contd.html#logistic-regression",
+    "title": "Final exam review cont’d",
+    "section": "Logistic regression",
+    "text": "Logistic regression\nUsing data from 147 adults, we wish to fit a logistic regression model using whether not the individual is a birdkeeper (Yes, No) to predict the odds they are diagnosed with lung cancer.\n\nWhat are the dimensions of \\(\\mathbf{y}\\), \\(\\mathbf{X}\\), and \\(\\boldsymbol{\\beta}\\) for this analysis?"
+  },
+  {
+    "objectID": "slides/25-final-exam-review-contd.html#logistic-regression-1",
+    "href": "slides/25-final-exam-review-contd.html#logistic-regression-1",
+    "title": "Final exam review cont’d",
+    "section": "Logistic regression",
+    "text": "Logistic regression\nWe fit the model of the form\n\\[\n\\log\\big(\\frac{\\pi_i}{1 - \\pi_i}\\big)= \\beta_0 + \\beta_1 ~ \\text{birdYes}_i\n\\]\n\n\n\n\n\n\n\nterm\nestimate\n\n\n\n\n(Intercept)\n-1.386\n\n\nbirdYes\n1.356\n\n\n\n\n\n\n\nExplain what -1.386 tells us.\nExplain what 1.356 tells us."
+  },
+  {
+    "objectID": "slides/25-final-exam-review-contd.html#likelihood",
+    "href": "slides/25-final-exam-review-contd.html#likelihood",
+    "title": "Final exam review cont’d",
+    "section": "Likelihood",
+    "text": "Likelihood\n\n\nWrite the likelihood function used to estimate the coefficients for the model from the previous exercise.\nWhat assumptions did we make to write this likelihood function?"
+  },
+  {
+    "objectID": "slides/25-final-exam-review-contd.html#maximum-likelihood-estimation",
+    "href": "slides/25-final-exam-review-contd.html#maximum-likelihood-estimation",
+    "title": "Final exam review cont’d",
+    "section": "Maximum likelihood estimation",
+    "text": "Maximum likelihood estimation\n\nFind the MLE for \\(\\boldsymbol{\\beta}\\) for the linear regression model\n\\[\n\\mathbf{y} = \\mathbf{X}\\boldsymbol{\\beta} + \\boldsymbol{\\epsilon} \\qquad \\boldsymbol{\\epsilon} \\sim N(\\mathbf{0}, \\sigma^2\\mathbf{I})\n\\]"
+  },
+  {
+    "objectID": "slides/25-final-exam-review-contd.html#assumptions-for-linear-regression",
+    "href": "slides/25-final-exam-review-contd.html#assumptions-for-linear-regression",
+    "title": "Final exam review cont’d",
+    "section": "Assumptions for linear regression",
+    "text": "Assumptions for linear regression\n\nWhat are the assumptions of linear regression? How do we use model conditions to check these assumptions?"
+  },
+  {
+    "objectID": "slides/25-final-exam-review-contd.html#linear-regression-with-transformed-variables",
+    "href": "slides/25-final-exam-review-contd.html#linear-regression-with-transformed-variables",
+    "title": "Final exam review cont’d",
+    "section": "Linear regression with transformed variables",
+    "text": "Linear regression with transformed variables"
+  },
+  {
+    "objectID": "slides/25-final-exam-review-contd.html#variable-transformations",
+    "href": "slides/25-final-exam-review-contd.html#variable-transformations",
+    "title": "Final exam review cont’d",
+    "section": "Variable transformations",
+    "text": "Variable transformations\nWe are interested in exploring the price of furniture at Ikea, a large furniture retailer. To do so, we use analyze a data set containing the price and other characteristics for 290 furniture items sold at the store.\n\nprice_usd: The price in US dollars\nwidth: Width of the item in centimeters\nheight: Height of the item in centimeters\ncategory: the furniture category (Chairs, Outdoor furniture, Tables & desks)"
+  },
+  {
+    "objectID": "slides/25-final-exam-review-contd.html#variable-transformations-1",
+    "href": "slides/25-final-exam-review-contd.html#variable-transformations-1",
+    "title": "Final exam review cont’d",
+    "section": "Variable transformations",
+    "text": "Variable transformations\nThe model with log(price) as the response variable is below.\n\n\n\n\n\n\n\n\n\n\n\n\nterm\nestimate\nstd.error\nstatistic\np.value\n\n\n\n\n(Intercept)\n2.743\n0.195\n14.069\n0.000\n\n\nwidth\n0.019\n0.003\n7.261\n0.000\n\n\nheight\n0.010\n0.002\n4.870\n0.000\n\n\ncategoryChairs\n-1.034\n0.289\n-3.582\n0.000\n\n\ncategoryOutdoor furniture\n-0.938\n0.408\n-2.300\n0.022\n\n\nwidth:categoryChairs\n0.015\n0.004\n3.688\n0.000\n\n\nwidth:categoryOutdoor furniture\n0.002\n0.005\n0.352\n0.725"
+  },
+  {
+    "objectID": "slides/25-final-exam-review-contd.html#drop-in-deviance-test",
+    "href": "slides/25-final-exam-review-contd.html#drop-in-deviance-test",
+    "title": "Final exam review cont’d",
+    "section": "Drop-in-deviance test",
+    "text": "Drop-in-deviance test\n\n\n\n\n\n\n\n\n\n\n\n\n\nterm\ndf.resid\ndeviance\ndf\nG\np.value\n\n\n\n\ncancer ~ socioeconomic + age + bird\n143\n172\nNA\nNA\nNA\n\n\ncancer ~ socioeconomic + age + bird + yrsmoke + cigsday\n141\n155\n2\n17\n0\n\n\n\n\n\n\n\nWhat is the distribution of the test statistic \\(G\\)?\nHow would do we know the p-value will be very small?"
+  },
+  {
+    "objectID": "slides/25-final-exam-review-contd.html#variable-transformations---model",
+    "href": "slides/25-final-exam-review-contd.html#variable-transformations---model",
+    "title": "Final exam review cont’d",
+    "section": "Variable transformations - Model",
+    "text": "Variable transformations - Model\n\nWe tried a model using the original variable price as the response, but we determined a log transformation is needed on the response variable based on the plot of residuals versus predicted values. Sketch the plot that led to this conclusion."
+  },
+  {
+    "objectID": "slides/25-final-exam-review-contd.html#variable-transformations---interpretations",
+    "href": "slides/25-final-exam-review-contd.html#variable-transformations---interpretations",
+    "title": "Final exam review cont’d",
+    "section": "Variable transformations - Interpretations",
+    "text": "Variable transformations - Interpretations\n\n\nInterpret the coefficient of height in the terms of the price.\nInterpret the coefficient of width:categoryChairs in terms of the price."
   }
 ]
