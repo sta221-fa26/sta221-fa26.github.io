@@ -3834,14 +3834,14 @@
     "href": "slides/25-final-exam-review-contd.html#likelihood",
     "title": "Final exam review cont’d",
     "section": "Likelihood",
-    "text": "Likelihood\n\n\nWrite the likelihood function used to estimate the coefficients for the model from the previous exercise.\nWhat assumptions did we make to write this likelihood function?"
+    "text": "Likelihood\n\n\nWrite the log-likelihood function used to estimate the coefficients for the model from the previous exercise.\nWhat assumptions did we make to write this likelihood function?"
   },
   {
     "objectID": "slides/25-final-exam-review-contd.html#drop-in-deviance-test",
     "href": "slides/25-final-exam-review-contd.html#drop-in-deviance-test",
     "title": "Final exam review cont’d",
     "section": "Drop-in-deviance test",
-    "text": "Drop-in-deviance test\n\n\n\n\n\n\n\n\n\n\n\n\n\nterm\ndf.resid\ndeviance\ndf\nG\np.value\n\n\n\n\ncancer ~ socioeconomic + age + bird\n143\n172\nNA\nNA\nNA\n\n\ncancer ~ socioeconomic + age + bird + yrsmoke + cigsday\n141\n155\n2\n17\n0\n\n\n\n\n\n\n\nWhat is the distribution of the test statistic \\(G\\)?\nHow would do we know the p-value will be very small?"
+    "text": "Drop-in-deviance test\n\n\n\n\n\n\n\n\n\n\n\n\n\nterm\ndf.residual\nresidual.deviance\ndf\ndeviance\np.value\n\n\n\n\ncancer ~ socioeconomic + age + bird\n143\n172\nNA\nNA\nNA\n\n\ncancer ~ socioeconomic + age + bird + yrsmoke + cigsday\n141\n155\n2\n17\n0\n\n\n\n\n\n\n\nWhat is the distribution of the test statistic \\(G\\)?\nHow would do we know the p-value will be very small?"
   },
   {
     "objectID": "slides/25-final-exam-review-contd.html#maximum-likelihood-estimation",
@@ -3946,14 +3946,14 @@
     "href": "slides/25-final-exam-review-contd-notes.html#likelihood",
     "title": "Final exam review cont’d",
     "section": "Likelihood",
-    "text": "Likelihood\n\n\nWrite the likelihood function used to estimate the coefficients for the model from the previous exercise.\nWhat assumptions did we make to write this likelihood function?"
+    "text": "Likelihood\n\n\nWrite the log-likelihood function used to estimate the coefficients for the model from the previous exercise.\nWhat assumptions did we make to write this likelihood function?"
   },
   {
     "objectID": "slides/25-final-exam-review-contd-notes.html#drop-in-deviance-test",
     "href": "slides/25-final-exam-review-contd-notes.html#drop-in-deviance-test",
     "title": "Final exam review cont’d",
     "section": "Drop-in-deviance test",
-    "text": "Drop-in-deviance test\n\n\n\n\n\n\n\n\n\n\n\n\n\nterm\ndf.resid\ndeviance\ndf\nG\np.value\n\n\n\n\ncancer ~ socioeconomic + age + bird\n143\n172\nNA\nNA\nNA\n\n\ncancer ~ socioeconomic + age + bird + yrsmoke + cigsday\n141\n155\n2\n17\n0\n\n\n\n\n\n\n\nWhat is the distribution of the test statistic \\(G\\)?\nHow would do we know the p-value will be very small?"
+    "text": "Drop-in-deviance test\n\n\n\n\n\n\n\n\n\n\n\n\n\nterm\ndf.residual\nresidual.deviance\ndf\ndeviance\np.value\n\n\n\n\ncancer ~ socioeconomic + age + bird\n143\n172\nNA\nNA\nNA\n\n\ncancer ~ socioeconomic + age + bird + yrsmoke + cigsday\n141\n155\n2\n17\n0\n\n\n\n\n\n\n\nWhat is the distribution of the test statistic \\(G\\)?\nHow would do we know the p-value will be very small?"
   },
   {
     "objectID": "slides/25-final-exam-review-contd-notes.html#maximum-likelihood-estimation",

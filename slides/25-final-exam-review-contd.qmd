@@ -169,7 +169,7 @@ Explain what these values mean in the context of the data.
 ## Likelihood
 
 ::: question
-- Write the likelihood function used to estimate the coefficients for the model from the previous exercise.
+- Write the log-likelihood function used to estimate the coefficients for the model from the previous exercise.
 
 - What assumptions did we make to write this likelihood function?
 :::
@@ -188,7 +188,7 @@ model1_full <- glm(cancer ~ socioeconomic + age + bird +
 
 anova(model1, model1_full, test = "Chisq") |> 
   tidy() |>
-  kable(digits = 0, col.names = c("term", "df.resid", "deviance", "df", "G", "p.value"))
+  kable(digits = 0)
 ```
 
 ::: question
