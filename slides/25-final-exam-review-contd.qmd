@@ -141,7 +141,7 @@ bird_model_auc <- bird_model_2_aug |>
   pull(.estimate)
 ```
 
-Now let's consider a model for the odds of cancer diagnosis using `age` and `birdkeeping`. The AUC is `round(bird_model_auc, 3)`.
+Now let's consider a model for the odds of cancer diagnosis using `age` and `birdkeeping`. The AUC is `r round(bird_model_auc, 3)`.
 
 :::::: columns
 ::: {.column width="50%"}

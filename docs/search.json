@@ -3827,7 +3827,7 @@
     "href": "slides/25-final-exam-review-contd.html#roc-curve-auc",
     "title": "Final exam review cont’d",
     "section": "ROC Curve + AUC",
-    "text": "ROC Curve + AUC\nNow let’s consider a model for the odds of cancer diagnosis using age and birdkeeping. The AUC is round(bird_model_auc, 3).\n\n\n\n\n\n\n\n\n\n\n\n\n\nOne point on the curve is\n\nsensitivity = 0.694\n1 - specificity = 0.439.\n\nExplain what these values mean in the context of the data."
+    "text": "ROC Curve + AUC\nNow let’s consider a model for the odds of cancer diagnosis using age and birdkeeping. The AUC is 0.672.\n\n\n\n\n\n\n\n\n\n\n\n\n\nOne point on the curve is\n\nsensitivity = 0.694\n1 - specificity = 0.439.\n\nExplain what these values mean in the context of the data."
   },
   {
     "objectID": "slides/25-final-exam-review-contd.html#likelihood",
@@ -3939,7 +3939,7 @@
     "href": "slides/25-final-exam-review-contd-notes.html#roc-curve-auc",
     "title": "Final exam review cont’d",
     "section": "ROC Curve + AUC",
-    "text": "ROC Curve + AUC\nNow let’s consider a model for the odds of cancer diagnosis using age and birdkeeping. The AUC is round(bird_model_auc, 3).\n\n\n\n\n\n\n\n\n\n\n\n\n\nOne point on the curve is\n\nsensitivity = 0.694\n1 - specificity = 0.439.\n\nExplain what these values mean in the context of the data."
+    "text": "ROC Curve + AUC\nNow let’s consider a model for the odds of cancer diagnosis using age and birdkeeping. The AUC is 0.672.\n\n\n\n\n\n\n\n\n\n\n\n\n\nOne point on the curve is\n\nsensitivity = 0.694\n1 - specificity = 0.439.\n\nExplain what these values mean in the context of the data."
   },
   {
     "objectID": "slides/25-final-exam-review-contd-notes.html#likelihood",
