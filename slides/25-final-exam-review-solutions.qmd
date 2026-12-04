@@ -1,0 +1,395 @@
+---
+title: "Final exam review cont'd: Solutions"
+author: "Prof. Maria Tackett"
+date: "December 3, 2026"
+date-format: "MMM DD, YYYY"
+footer: "[🔗 sta221-fa26.github.io](https://sta221-fa26.github.io)"
+logo: "../images/logo.png"
+format: html
+html-math-method:
+  method: mathjax
+  url: "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+execute:
+  freeze: auto
+  echo: true
+knitr:
+  opts_chunk: 
+    R.options:      
+    width: 200
+bibliography: references.bib
+---
+
+```{r setup, include=FALSE, echo=FALSE}
+options(htmltools.dir.version = FALSE)
+knitr::opts_chunk$set(
+	fig.align = "center",
+	fig.height =5,
+	fig.width = 8,
+	message = FALSE,
+	warning = FALSE
+)
+
+library(tidyverse)
+library(tidymodels)
+library(knitr)
+```
+
+## Logistic regression
+
+```{r}
+#| echo: false
+df <- read_csv("data/birdkeeping.csv") |>
+  mutate(cancer = factor(cancer), 
+         bird = factor(if_else(bird == 1, "Yes", "No")), 
+         sex = factor(if_else(female == 1, "Female", "Male")), 
+         socioeconomic = factor(if_else(highstatus == 1, "High", "Low"))
+  )
+
+```
+
+Using data from `r nrow(df)` adults, we wish to fit a logistic regression model using whether not the individual is a birdkeeper (Yes, No) to predict the odds they are diagnosed with lung cancer.
+
+::: question
+What are the dimensions of $\mathbf{y}$, $\mathbf{X}$, and $\boldsymbol{\beta}$ for this analysis?
+:::
+
+- $\mathbf{y}$: `r nrow(df)` $\times$ 1
+
+- $\mathbf{X}$ : `r nrow(df)` $\times$ 2
+
+- $\boldsymbol{\beta}$: 2 $\times$ 1
+
+## Logistic regression
+
+We fit the model of the form
+
+$$
+\log\big(\frac{\pi_i}{1 - \pi_i}\big)= \beta_0 + \beta_1 ~ \text{birdYes}_i
+$$
+
+:::::: columns
+::: {.column width="50%"}
+```{r}
+#| echo: false
+
+bird_model <- glm(cancer ~ bird, data = df, family = "binomial")
+
+tidy(bird_model) |>
+  select(term, estimate) |>
+  kable(digits = 3)
+```
+:::
+
+:::: {.column width="50%"}
+::: question
+- Explain what -1.386 tells us.
+
+- Explain what 1.356 tells us.
+:::
+::::
+::::::
+
+- -1.386: predicted log-odds an individual who is not a birdkeeper is diagnosed with lung cancer
+
+  - exp(-1.386): predicted odds an individual who is not a birdkeeper is diagnosed with lung cancer
+
+- 1.356: difference in the predicted log-odds of being diagnosed with lung cancer between individuals who are bird keepers and those who are not
+
+  - exp(1.356): predicted odds ratio of individuals who are bird keepers versus those who are not
+
+## Logistic regression odds ratios
+
+```{r}
+#| echo: false
+
+# birdkeeping data
+
+df |>
+  mutate(cancer_names = if_else(cancer == "1", "Cancer", "No Cancer")) |>
+  count(bird, cancer_names) |>
+  pivot_wider(names_from = cancer_names, values_from = n) |>
+  kable(col.names = c("Birdkeeping", "Cancer", "No Cancer"))
+```
+
+## ROC Curve + AUC
+
+```{r}
+#| echo: false 
+
+bird_model_2 <- glm(cancer ~ age + bird, data = df, 
+                    family = "binomial")
+
+bird_model_2_aug <- augment(bird_model_2)
+
+roc_curve_data <- bird_model_2_aug |>
+  roc_curve(cancer, .fitted, 
+            event_level = "second") 
+
+
+bird_model_auc <- bird_model_2_aug |>
+  roc_auc(cancer, .fitted,
+          event_level = "second"
+  ) |> 
+  pull(.estimate)
+```
+
+Now let's consider a model for the odds of cancer diagnosis using `age` and `birdkeeping`. The AUC is `r round(bird_model_auc, 3)`.
+
+:::::: columns
+::: {.column width="50%"}
+```{r}
+#| echo: false
+
+# plot roc curve
+autoplot(roc_curve_data)
+
+```
+:::
+
+:::: {.column width="50%"}
+::: question
+One point on the curve is
+
+- sensitivity = 0.694
+- 1 - specificity = 0.439.
+
+Explain what these values mean in the context of the data.
+:::
+::::
+::::::
+
+- sensitivity: 0.694 - The probability the probability of correctly classifying an individual who has lung cancer as having lung cancer
+
+- 1 - specificity: 0.439 - The probability of incorrectly classifying an individual who doesn't have lung cancer as having lung cancer
+
+## Likelihood
+
+::: question
+- Write the log-likelihood function used to estimate the coefficients for the model from the previous exercise.
+
+- What assumptions did we make to write this likelihood function?
+:::
+
+$$
+L(\boldsymbol{\beta} |\mathbf{X}, \mathbf{y}) = \prod_{i=1}^{n} \pi_i^{\,y_i} \left(1 - \pi_i\right)^{1 - y_i}
+$$
+
+Thus,
+
+$$
+\log L(\boldsymbol{\beta}|\mathbf{X}, \mathbf{y}) = \sum_{i=1}^{n} \left[ y_i \log \pi_i + (1 - y_i) \log (1 - \pi_i) \right]
+$$
+
+where $\pi_i = \frac{\exp(x_i^\mathsf{T} \beta)}{1 + \exp(x_i^\mathsf{T} \beta)}$
+
+We use the following assumptions:
+
+- The observations are independent
+
+- The response is a binary, categorical variable
+
+- There is a linear relationship between $\text{logit}(\pi_i)$ and the predictors
+
+## Drop-in-deviance test
+
+```{r}
+#| echo: false
+model1 <- glm(cancer ~ socioeconomic + age + bird , data = df,
+              family = "binomial")
+
+
+model1_full <- glm(cancer ~ socioeconomic + age + bird +
+                     yrsmoke + cigsday, data = df,
+              family = "binomial")
+
+anova(model1, model1_full, test = "Chisq") |> 
+  tidy() |>
+  kable(digits = 0)
+```
+
+::: question
+- What is the distribution of the test statistic $G$?
+
+- How would do we know the p-value will be very small?
+:::
+
+- The test statistic $G$ follows a $\chi^2$ distribution with 2 degrees of freedom.
+
+- Based on the distribution of the test statistic, we would expect the drop in deviance to be around 2 if the null hypothesis is true. Therefore, a drop in deviance of 17 is much larger than what we would expect by random chance. The large test statistic corresponds to a small p-value.
+
+## Maximum likelihood estimation
+
+::: question
+Find the MLE for $\boldsymbol{\beta}$ for the linear regression model
+
+$$
+\mathbf{y} = \mathbf{X}\boldsymbol{\beta} + \boldsymbol{\epsilon} \qquad \boldsymbol{\epsilon} \sim N(\mathbf{0}, \sigma^2\mathbf{I})
+$$
+:::
+
+Let's assume $\sigma^2$ is fixed for simplicity. The likelihood function is
+
+$$
+L(\boldsymbol{\beta}|\mathbf{X}, \mathbf{y}) = (2\pi)^{-n/2} \left|\sigma^2 \mathbf{I}\right|^{-1/2} \exp\left\{ -\frac{1}{2} (\mathbf{y} - \mathbf{X}\boldsymbol{\beta})^\mathsf{T}\left(\sigma^2 \mathbf{I}\right)^{-1} (\mathbf{y} - \mathbf{X}\boldsymbol{\beta}) \right\}
+$$
+
+Thus, the log-likelihood is
+
+$$
+\log L(\boldsymbol{\beta}|\mathbf{X}, \mathbf{y}) = -\frac{n}{2}\log(2\pi) - n\log \sigma - \frac{1}{2\sigma^2} (\mathbf{y} - \mathbf{X}\boldsymbol{\beta})^\mathsf{T}(\mathbf{y} - \mathbf{X}\boldsymbol{\beta})
+$$
+
+Let's focus on the last term
+
+$$
+\frac{1}{2\sigma^2}(\mathbf{y} - \mathbf{X}\boldsymbol{\beta})^\mathsf{T}(\mathbf{y} - \mathbf{X}\boldsymbol{\beta}) = \frac{1}{2\sigma^2} (\mathbf{y}^\mathsf{T} \mathbf{y} - 2\boldsymbol{\beta}^\mathsf{T} \mathbf{X}^\mathsf{T} \mathbf{y} + \boldsymbol{\beta}^\mathsf{T} \mathbf{X}^\mathsf{T} \mathbf{X} \boldsymbol{\beta})
+$$
+
+Take the derivative with respect to $\boldsymbol{\beta}$
+
+$$
+\frac{\log L}{\partial \boldsymbol{\beta}} = -\frac{1}{2\sigma^2} \left( -2\mathbf{X}^\top \mathbf{y} + 2\mathbf{X}^\top \mathbf{X} \boldsymbol{\beta} \right) 
+$$
+
+Set it equal to 0 and solve for $\boldsymbol{\beta}$ to get
+
+$$
+\tilde{\boldsymbol{\beta}} = (\mathbf{X}^\mathsf{T}\mathbf{X})^{-1}\mathbf{X}^\mathsf{T}\mathbf{y}
+$$
+
+Under the stated assumptions of $\boldsymbol{\epsilon}$, the MLE is equivalent to the least-squares estimator.
+
+## Assumptions for linear regression
+
+::: question
+What are the assumptions of linear regression? How do we use model conditions to check these assumptions?
+:::
+
+- Linearity: There is a linear relationship between the response and predictor variable, i.e., $\mathbf{y}$ can be written as $\mathbf{y}=\mathbf{X}\boldsymbol{\beta}+ \boldsymbol{\epsilon}$ .
+
+  - Satisfied if there if points on plot of residuals versus predicted values
+
+- Equal variance: The variability of the error terms, and thus distribution of $\mathbf{y}$, is equal for all combinations of the predictors
+
+  - Satisfied if the vertical spread is approximately equal for all predicted values on the plot of residuals versus predicted values
+
+- Normality: The distribution of the error terms, and thus the distribution of $\mathbf{y}$ at each combination of predictors, is normal
+
+  - Satisfied if the distribution of residuals is approximately normal (observe using histogram or Normal QQ plot)
+
+  - Inference is robust to violations in this condition for $n > 30$
+
+- Independence: The error terms, and thus values of the response, are independent
+
+  - Evaluate based on information about data collection.
+
+  - If working with spatial data, plot residuals on map. If working with time-ordered data, plot residuals in time order.
+
+## Variable transformations
+
+```{r}
+#| echo: false
+
+set.seed(210)
+
+ikea <- read_csv("data/ikea.csv") |>
+  filter(category %in% c("Tables & desks", "Chairs", 
+                         "Outdoor furniture")) |>
+  drop_na(width, height, price_usd) |>
+  # take one item from each name
+  group_by(name) |>
+  sample_n(1) |> 
+  ungroup() |>
+  mutate(category =  factor(category, levels = c("Tables & desks", "Chairs", "Outdoor furniture")))
+
+
+```
+
+We are interested in exploring the price of furniture at Ikea, a large furniture retailer. To do so, we use analyze a data set containing the price and other characteristics for `r nrow(ikea)` furniture items sold at the store.
+
+- `price_usd`: The price in US dollars
+- `width`: Width of the item in centimeters
+- `height`: Height of the item in centimeters
+- `category`: the furniture category (Chairs, Outdoor furniture, Tables & desks)
+
+## Variable transformations
+
+::: {}
+We tried a model using the original variable `price` as the response, but we determined a log transformation is needed on the response variable based on the plot of residuals versus predicted values.
+:::
+
+:::: question
+::: {}
+Sketch the plot that led to this conclusion.
+:::
+::::
+
+A plot of the residuals versus predicted values that shows a fan shape, similar to the plot on [this slide](https://sta221-fa26.github.io/slides/16-variable-transformations.html#/original-model-residuals-vs.-fitted).
+
+## Variable transformations
+
+The model with `log(price)` as the response variable is below.
+
+```{r}
+#| echo: false
+
+model1_ikea <- lm(log(price_usd) ~ width + height + category + width * category , data = ikea)
+
+tidy(model1_ikea) |>
+  kable(digits = 3)
+
+```
+
+## Variable transformations - Interpretations
+
+::: question
+- Interpret the coefficient of `height` in the terms of the price.
+
+- Interpret the coefficient of `width:categoryChairs` in terms of the price.
+:::
+
+- For each additional cm in height of Ikea furniture, the price is expected to multiply by a factor of `r round(exp(0.01),3)` \[exp(0.01)\], holding type and width constant.
+
+- For each additional cm in width, the expected change in price is about `r round(exp(0.015), 3)` \[exp(0.015)\] times more for Ikea chairs compared to the change in price for Ikea tables and desks, holding height constant.
+
+::: question
+$$
+\text{Show }\hspace{1mm} SSR = \mathbf{y}^\mathsf{T}\mathbf{y} - \hat{\boldsymbol{\beta}}^\mathsf{T}\mathbf{X}^\mathsf{T}\mathbf{y}
+$$
+:::
+
+The sum of squared residuals is
+
+$$\begin{aligned}
+\text{SSR}
+= \mathbf{e}^\mathsf{T}\mathbf{e}
+&= (\mathbf{y} - \mathbf{X}\hat{\boldsymbol{\beta}})^\mathsf{T}
+(\mathbf{y} - \mathbf{X}\hat{\boldsymbol{\beta}}) \\[8pt]
+& = \mathbf{y}^\top\mathbf{y}
+- 2\hat{\boldsymbol{\beta}}^\top \mathbf{X}^\top \mathbf{y}
++ \hat{\boldsymbol{\beta}}^\top \mathbf{X}^\top \mathbf{X}
+  \hat{\boldsymbol{\beta}}
+\end{aligned}$$
+
+We have the following equality (called the normal equations)
+
+$$\mathbf{X}^\mathsf{T} \mathbf{X} \hat{\boldsymbol{\beta}}
+= \mathbf{X}^\mathsf{T} \mathbf{y}.$$
+
+After substituting $\mathbf{X}^\mathsf{T} \mathbf{X} \hat{\boldsymbol{\beta}}$ for $\mathbf{X}^\mathsf{T} \mathbf{y}$ and simplifying, we get:
+
+$$\text{SSR}
+= \mathbf{y}^\mathsf{T}\mathbf{y}
+- \hat{\boldsymbol{\beta}}^\mathsf{T} \mathbf{X}^\mathsf{T} \mathbf{y}.$$
+
+## Types of predictors
+
+::: question
+- Why might we use centered predictors in a model?
+
+- Why might we use standardized predictors in a model?
+:::
+
+- We can use centered predictors when we want the intercept to have a meaningful interpretation without impacting the slope coefficients.
+
+- We can use standardized predictors if we want all the quantitative predictors on the same scale, potentially to compare the magnitude of the coefficients.
