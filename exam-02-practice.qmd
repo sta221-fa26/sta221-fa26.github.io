@@ -131,7 +131,7 @@ Recall the model using age and education to predict odds of being high risk for 
 
 ## Exercise 17
 
-Explain why the slope of the logistic regression model is called the Adjusted Odds Ratio (or just Odds Ratio if there is one predictor).
+Explain why the exponentiated slope of the logistic regression model is called the Adjusted Odds Ratio (or just Odds Ratio if there is one predictor).
 
 # Relevant assignments
 

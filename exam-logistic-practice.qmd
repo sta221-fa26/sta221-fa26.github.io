@@ -1,0 +1,63 @@
+---
+title: Logistic regression practice
+---
+
+::: callout-important
+This page contains practice problems focused on logistic regression for the final exam. Some questions are also on [Exam 02 Practice.](exam-02-practice.html) This set of practice problems is <u>**not**</u> comprehensive. You should review these [study tips](https://sta221-fa26.github.io/slides/12-exam-01-review.html#/tips-for-studying) as you prepare for the exam.\
+\
+There is no answer key for these problems. You may ask questions in office hours and on Ed Discussion.
+:::
+
+## Exercise 1
+
+Write the hypotheses being tested in the drop-in-deviance test output on [this slide](https://sta221-fa26.github.io/slides/24-logistic-inference.html#/use-drop-in-deviance-test-for-interactions). Explain how each value in the table is computed.
+
+## Exercise 2
+
+- What is an advantage of using a drop-in-deviance test instead of AIC (or BIC) to compare regression models?
+
+- What is an advantage of using AIC (or BIC) instead of a drop-in-deviance test to compare regression models?
+
+## Exercise 3[^1]
+
+[^1]: From *Introduction to Statistical Learning.*
+
+- On average, what fraction of people with an odds of 0.37 of defaulting on their credit card payment will in fact default?
+
+- Suppose an individual has a 16% chance of defaulting on their credit card payment. What are the odds they will default?
+
+## Exercise 4
+
+Recall the model using age and education to predict odds of being high risk for heart disease.
+
+- Show mathematically why the interpretation for the slope for `age` in terms of the log-odds is in the form shown on [this slide](https://sta221-fa26.github.io/slides/20-logistic-regression.html#/interpretation-in-terms-of-log-odds-1).
+
+- Show mathematically why the interpretation for the slope of `age` in terms of the odds is in the form discussed on [this slide](https://sta221-fa26.github.io/slides/20-logistic-regression.html#/interpretation-in-terms-of-odds).
+
+## Exercise 5
+
+Recall the model using age and education to predict odds of being high risk for heart disease.
+
+- Show mathematically why the interpretation for the slope for `education4` in terms of the log-odds is in the form shown on [this slide](https://sta221-fa26.github.io/slides/20-logistic-regression.html#/interpretation-in-terms-of-log-odds).
+
+- Show mathematically why the interpretation for the slope of `education4` in terms of the odds is in the form discussed on [this slide](https://sta221-fa26.github.io/slides/20-logistic-regression.html#/interpretation-in-terms-of-odds).
+
+## Exercise 6
+
+Explain why the exponentiated slope of the logistic regression model is called the Adjusted Odds Ratio (or just Odds Ratio if there is one predictor).
+
+## Exercise 7
+
+- Draw an example of an ROC curve such that the AUC is about 0.55.
+
+- Draw an example of an ROC curve such that the AUC is about 0.9.
+
+- Explain what each point on an ROC curve represents.
+
+## Relevant assignments
+
+The following assignments cover logistic regression
+
+- HW 06
+
+- Prepare readings November 5 - 19
